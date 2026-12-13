@@ -1,0 +1,475 @@
+<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UNKNOWN FILES: The Missing Signal</title>
+<link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#12171b">
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;overflow:hidden;background:#12171b radial-gradient(ellipse at 70% 20%,#1d3140,transparent 60%);color:#d6dde1;font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:#242d33;border:1px solid #46555f;border-radius:3px;padding:7px 11px;margin:3px}button{cursor:pointer}:focus-visible{outline:2px solid #7fa6c2}textarea,input{max-width:100%}textarea{width:100%;height:110px}
+#scr{position:absolute;inset:0;overflow:auto;padding:24px;max-width:560px;margin:auto}h1{font-weight:200;font-size:38px;line-height:1.1}
+#desk{position:absolute;inset:0 0 52px;display:flex;flex-direction:column;flex-wrap:wrap;align-content:flex-start;padding:10px}#desk button{width:104px}
+#bar{position:absolute;bottom:0;left:0;right:0;height:52px;display:flex;overflow-x:auto;background:#0c1013;white-space:nowrap;z-index:99}
+.win{position:absolute;left:130px;top:30px;width:min(620px,90vw);height:70vh;display:flex;flex-direction:column;background:#1a2126;border:1px solid #50636f;box-shadow:0 14px 40px #000a}.win>header{display:flex;align-items:center;background:#27333b;padding:2px 8px;touch-action:none}.win header b{flex:1}.win>div{overflow:auto;padding:12px;flex:1}
+.max{left:0!important;top:0!important;width:100%;height:calc(100% - 52px)}@media(max-width:700px){.win{left:0!important;top:0!important;width:100%;height:calc(100% - 52px)}}
+details{border-bottom:1px solid #34414a;padding:8px 0}summary{cursor:pointer}pre{white-space:pre-wrap;font-family:ui-monospace,monospace}.red{color:#e0705f}.ok{color:#8fbc9c}svg{max-width:100%}
+@media(prefers-reduced-motion:no-preference){.win{animation:o .15s}@keyframes o{from{opacity:0}}}
+.card{position:fixed;inset:0;z-index:999;background:#080b0d;display:grid;place-content:center;text-align:center}#desk{background:repeating-linear-gradient(0deg,#7fa6c20a 0 1px,transparent 1px 4px)}@media(prefers-reduced-motion:no-preference){h1{animation:g 6s steps(1) infinite}@keyframes g{96%{text-shadow:3px 0 #c8503f,-3px 0 #7fa6c2}98%{text-shadow:none}}}.win[hidden]{display:none}.toast{position:fixed;right:10px;bottom:62px;z-index:998;background:#27333b;border-left:3px solid #8fbc9c;padding:10px}select{font:inherit;background:#242d33;color:inherit;max-width:100%;padding:7px}@media(min-width:701px){.win{resize:both;overflow:hidden;min-width:300px;min-height:220px}}@media(max-width:700px){#desk{flex-direction:row;align-content:flex-start;overflow:auto}#desk button{width:calc(33.3% - 6px);height:60px}#bar button{min-width:92px}button,select,input{min-height:44px}}
+/* Release 2.2: responsive desktop, persistent navigation and touch controls. */
+body{background:radial-gradient(ellipse at 78% 20%,#203d4c,#101b24 52%,#090e14);color:#e1eaf0}
+#scr{max-width:650px;padding:clamp(16px,4vw,36px)}h1{letter-spacing:.045em;font-size:clamp(30px,6vw,50px)}h1 small{font-size:.55em;color:#9dc2d4}
+button{cursor:pointer;border-color:#426271;min-height:40px}button:hover{background:#304a58}button:disabled{opacity:.5;cursor:default}input,textarea,select{max-width:100%}
+#desk{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,120px));align-content:start;gap:4px;overflow:auto;padding:12px}#desk button{width:auto;min-height:56px;margin:0}
+#bar{z-index:9000;align-items:center;height:56px;gap:2px;border-top:1px solid #425a66;padding:0 5px;overscroll-behavior-x:contain}#bar button{flex:none;min-width:82px}#bar .home{position:sticky;left:0;background:#244b5b;z-index:1}#desk{bottom:56px}
+.win{max-width:100vw;max-height:calc(100dvh - 56px);border-radius:7px;background:#14232d;overflow:hidden}.win>header{background:#25404d;min-height:48px}.win>header button{min-width:36px;padding:5px}.win>div{min-height:0;overflow:auto;padding:14px}pre{overflow-wrap:anywhere}
+.win.max{width:100%!important;height:calc(100% - 56px)!important;resize:none}[hidden]{display:none!important}
+details{padding:10px;border:1px solid #344d5b;margin:6px 0;border-radius:4px;background:#172a35}summary{font-weight:600;color:#c9e3ef}.card{z-index:10000}.toast{z-index:10001;max-width:calc(100vw - 20px)}
+#pwa-panel{border-top:1px solid #344d5b;padding-top:12px;margin-top:14px}.subtle{color:#a8c1ce;font-size:13px}.progress{height:5px;background:#314754;margin:10px 0}.progress i{display:block;background:#8ac8ba;height:100%}
+@media(max-width:700px){#desk{grid-template-columns:repeat(3,minmax(0,1fr))}#desk button{width:auto;height:auto;min-height:58px} .win{height:calc(100% - 56px)!important;width:100%!important;max-height:none;border-radius:0;resize:none}.win>div{padding:12px}.win>header button{min-width:44px} #bar button{min-width:82px}}
+</style></head><body><div id="root"></div><script>
+const APPS={k:'Prípad',s:'Súbory',m:'Mail',c:'Chat',w:'Prehliadač',a:'Audio a foto',t:'Terminál',n:'Nástenka',p:'Poznámky',d:'Kalendár',y:'Monitor',v:'Kamery',x:'Trezor'};
+const CH=['','The Login','The Company','The Message','The Archive','The Betrayal','Project ECHO','The Last Signal','The Empty Tower','The Vault','The Client','The Timeline','The Decision'];
+/* [app, kapitola, názov, text] */
+const D=[
+['m',2,'Daniel → Sofia (koncept)','12. 2. 2029\nSofi, v práci niečo nesedí. Ak by sa niečo stalo, nikomu z NEXORY never len preto, že je milý.'],
+['m',2,'Marcus Reed: Termíny','15. 1. 2029\nDaniel, navonok platí, že ECHO štartuje v marci 2029. O skorších testoch sa nehovorí. M. R.'],
+['m',2,'HR: Výročie tímu','3. 9. 2028\nĎakujeme tímu ECHO za prvý rok testovacej prevádzky (spustenej v septembri 2027).'],
+['w',2,'nexora.sys – Novinky','„ECHO: nová éra predikcie. Vývoj a testovanie začíname v roku 2029.“'],
+['w',2,'Register firiem','NEXORA Systems, riaditeľ Marcus Reed. Dcérska firma: Civic Score s. r. o. (zápis 2028).'],
+['s',2,'Personal/dennik.txt','Elena mi pomáha, jediná jej verím. Viktor z bezpečnosti ma sleduje. Alebo stráži?'],
+['c',3,'UNKNOWN','Máš prístup. Zašifroval som, kam sa pozrieť: DUFKLY\nPosun je počet písmen v názve projektu mínus jeden.'],
+['c',3,'Sofia','Polícia tvrdí, že odišiel sám. Daniel by Bruna nikdy nenechal bez rozlúčky.'],
+['c',3,'Elena','Počula som, že máš jeho disk. Našiel si niečo? Som na tvojej strane.'],
+['s',4,'Archive/sprava_A.txt','Autor: D. Varga | zmena 10. 2. 2029 18:20 (dvarga)\nZáver: Osoby boli hodnotené BEZ súhlasu.'],
+['s',4,'Archive/sprava_B.txt','Autor: D. Varga | zmena 4. 3. 2029 03:12 (amorgan)\nZáver: Všetky osoby udelili súhlas.'],
+['s',4,'Archive/sprava_C_koncept.txt','Autor: D. Varga | zmena 8. 2. 2029 22:05 (dvarga)\nPoznámka: doplniť dôkaz o chýbajúcich súhlasoch.'],
+['s',5,'System Logs/pristupy.log','04.03. 03:01 dvere laboratória L2: karta #114\n04.03. 03:09 prihlásenie amorgan, terminál L2-07\n04.03. 03:14 odhlásenie'],
+['m',5,'Alex Morgan: Nebol som to ja','6. 3. 2029\n3. až 5. marca som bol na konferencii v Osle. Heslo som raz nadiktoval niekomu z tímu, keď horel server.'],
+['w',5,'Intranet – karty','#101 M. Reed | #108 A. Morgan | #114 E. Novak | #120 V. Hale'],
+['s',6,'ECHO/fragment_1.dat','Pilot „Mesto“: 12 400 obyvateľov ohodnotených podľa správania. Súhlas: žiadny.'],
+['m',6,'Fragment 2 (príloha)','Modul „Nábor“: 8 350 uchádzačov potichu vyradených. Súhlas: žiadny.'],
+['w',6,'Anonymný blog','Fragment 3: poisťovňa dostala skóre 21 250 klientov, ktorí o tom netušia. ECHO nepredpovedá. Rozhoduje.'],
+['c',7,'Nina Cross','Mám redakciu pripravenú. Potrebujem aspoň 5 relevantných pripnutých dôkazov, inak to právnici nepustia.'],
+['c',7,'UNKNOWN','Daniel nechal signál. Vypočuj ho v Audio a foto.'],
+['p',1,'',''],["m", 2, "Vitaj v NEXORE", "HR, 4. 6. 2027\nDaniel, nastupuješ do výskumu. Mentorkou ti bude Elena."], ["m", 2, "Elena: Obed?", "7. 6. 2027\nUkážem ti, kde majú jedinú kávu, ktorá sa dá piť."], ["m", 2, "Marcus: Skvelá práca", "2. 10. 2027\nTvoj model presahuje očakávania. Klient je nadšený. Ktorý, to zatiaľ neriešme."], ["m", 2, "[Odoslané] Otázka k dátam", "5. 10. 2027\nMarcus, odkiaľ sú testovacie profily? Nevyzerajú ako umelé."], ["m", 2, "Marcus: Re: Otázka k dátam", "5. 10. 2027\nSú anonymizované. Sústreď sa na model."], ["m", 2, "[Spam] Vyhrali ste dovolenku", "1. 12. 2028\nKliknite a potvrďte heslo. Daniel neklikol."], ["m", 2, "Mama: Nedeľa", "7. 1. 2029\nPrídeš na obed? Sofia hovorí, že v noci nespíš."], ["m", 3, "Viktor: Parkovanie", "20. 1. 2029\nVaše auto stálo v zóne vedenia. A noste preukaz viditeľne."], ["m", 3, "Alex: Nové heslá", "28. 1. 2029\nHeslo si meňte každý mesiac. (Áno, aj ja. Niekedy.)"], ["m", 3, "[Odstránené] Elena: Zmaž to", "3. 2. 2029\nTú tabuľku so súhlasmi si nikdy nevidel. Prosím. Pre oboch."], ["m", 3, "Nina Cross: Diskrétne", "6. 2. 2029\nDostala som anonymný tip o Civic Score. Viete mi niečo potvrdiť?"], ["m", 3, "[Odoslané] Re: Diskrétne", "9. 2. 2029\nPotvrdím, až keď budem mať dokumenty. Do marca."], ["m", 3, "Marcus: Povýšenie", "11. 2. 2029\nElena, ponuka na vedúcu výskumu platí, ak projekt ostane čistý. (preposlané omylom)"], ["m", 3, "Sofia: Si v poriadku?", "16. 2. 2029\nVčera si pozeral z okna, akoby tam niekto stál."], ["m", 4, "Poisťovňa: Faktúra", "18. 2. 2029\nĎakujeme za dodané skóre klientov. Platba odíde na Civic Score."], ["m", 4, "Elena: Môžem ti pomôcť", "24. 2. 2029\nPošli mi správu pred odovzdaním, skontrolujem ju."], ["m", 4, "[Odoslané] Správa", "25. 2. 2029\nElena, posielam. Si jediná, komu ju dávam."], ["m", 4, "[Koncept] Pre Ninu", "1. 3. 2029\nPrílohy: správa, prístupy, tri moduly. Odoslať 11. 3."], ["m", 5, "IT: Upozornenie", "4. 3. 2029\nPrihlásenie amorgan z L2-07 o 03:09. Ak ste to neboli vy, ozvite sa."], ["m", 5, "[Odstránené] V.", "5. 3. 2029\nNiekto bol v noci v L2. Nepíšte z firmy. P3, ako minule."], ["m", 5, "Marcus: Bezpečnosť", "7. 3. 2029\nViktor, chcem denný prehľad o Vargovi."], ["m", 5, "Viktor: Re: Bezpečnosť", "7. 3. 2029\nRozumiem. Zatiaľ nič nezvyčajné."], ["m", 7, "HR: Neprítomnosť", "10. 3. 2029\nKolega Varga čerpá osobné voľno. Médiám sa nevyjadrujte."], ["m", 7, "Nina: Kde ste?", "11. 3. 2029\nČakala som dve hodiny. Ak ste v nebezpečenstve, nechoďte domov."], ["m", 7, "Elena: Prepáč", "12. 3. 2029\nNechcela som, aby to zašlo takto ďaleko. (neodoslané)"], ["c", 2, "Mama (história)", "Mama: Jedol si?\nDaniel: Áno.\nMama: Chlieb sa neráta.\nDaniel: Dva chleby.\nMama: Bruno ťa čakal pri dverách.\nDaniel: Cez víkend prídem.\nMama: To si vravel minule.\nDaniel: Tentoraz naozaj."], ["c", 2, "Skupina: Tím ECHO", "Alex: Server opäť horí.\nElena: Doslova?\nAlex: Zatiaľ nie.\nMarcus: Demo je v piatok.\nDaniel: Model ešte robí chyby.\nMarcus: Klient chce výsledky, nie chyby.\nElena: Stihneme to.\nAlex: (správa bola odstránená)"], ["c", 3, "Marcus (história)", "Marcus: Počul som, že kladiete otázky.\nDaniel: O súhlasoch.\nMarcus: Právne oddelenie to má.\nDaniel: Môžem to vidieť?\nMarcus: Nemusíte.\nDaniel: Trvám na tom.\nMarcus: Zvážte, čo pre vás firma urobila.\nMarcus: (správa bola odstránená)"], ["c", 3, "Alex (história)", "Alex: Potrebujem tvoj token.\nDaniel: Heslá sa nezdieľajú.\nAlex: Povedz to mne z minulého leta.\nDaniel: Komu si dal svoje?\nAlex: Niekomu, komu verím.\nDaniel: Komu?\nAlex: Keď horelo, bola tam len jedna.\nAlex: (správa bola odstránená)"], ["c", 4, "Elena (história)", "Elena: Vyzeráš unavene.\nDaniel: Vedela si o súhlasoch?\nElena: Od koho to máš?\nDaniel: To nie je odpoveď.\nElena: Na niektorých veciach je aj moje meno.\nDaniel: Tak to napravme.\nElena: Daj mi čas.\nElena: A nikomu nič neposielaj bez mňa."], ["c", 5, "Viktor (história)", "Viktor: Nechoďte sám na parkovisko.\nDaniel: Vyhrážate sa?\nViktor: Varujem.\nDaniel: Prečo by som vám veril?\nViktor: Dcéru mi vyradil automat. Nikto nevedel prečo.\nDaniel: Modul Nábor.\nViktor: Teraz už viem.\nDaniel: P3 o deviatej."], ["c", 6, "Nina (história)", "Nina: Bez dôkazov netlačím.\nDaniel: Máte moje slovo.\nNina: Raz som slovu verila a zničila nevinného.\nDaniel: Dostanete dokumenty.\nNina: A mená obetí?\nDaniel: Začiernené.\nNina: Dohodnuté. 11. marca.\nDaniel: Ak neprídem, čakajte."], ["c", 7, "Sofia (posledné správy)", "Daniel: Vieš zobrať Bruna?\nSofia: Zase?\nDaniel: Prosím.\nSofia: Sľúbil si, že prestaneš miznúť.\nDaniel: 8. marca ti zavolám.\nSofia: (zmeškaný hovor, 8. 3. 23:40)\nSofia: Prepáč, spala som.\nSofia: Dano?"], ["s", 2, "Spisy/elena.txt", "Elena Novak. Trpezlivá, ambiciózna. Učila ma všetko. O začiatkoch ECHO hovorí nerada."], ["s", 2, "Spisy/marcus.txt", "Marcus Reed. Zdvorilý, nikdy nezvýši hlas. Chce predať firmu do leta."], ["s", 3, "Spisy/alex.txt", "Alex Morgan. Vtipný, nedbalý. Bokom si privyrába a bojí sa, že príde o prácu."], ["s", 3, "Spisy/viktor.txt", "Viktor Hale. Bývalý policajt. Málo hovorí, veľa si zapisuje. Neviem, komu slúži."], ["s", 4, "Spisy/sofia.txt", "Sofia. Jediná, kto ma pozná. Nechcem ju do toho zatiahnuť, preto jej klamem."], ["s", 4, "Spisy/nina.txt", "Nina Cross. Raz sa pomýlila a odvtedy všetko overuje dvakrát."], ["s", 4, "Archive/zmluva_civic.txt", "Civic Score kupuje výstupy ECHO. Za NEXORU: M. Reed. Za výskum: E. Novak, 2. 11. 2027."], ["s", 5, "Spisy/unknown.txt", "Niekto mi necháva lístky bez podpisu. Pozná rozvrh kamier aj meno môjho psa."], ["s", 6, "ECHO/specifikacia.txt", "ECHO priraďuje ľuďom skóre rizika a ticho mení, aké ponuky, ceny a šance dostanú."], ["d", 2, "15. 1. 09:00 Porada: ECHO", "Reed, Novak, Varga. Téma: verejný štart."], ["d", 3, "20. 2. 19:00 Večera s Elenou", "Zrušené. Dôvod neuvedený."], ["d", 4, "2. 3. 21:00 V., parkovisko P3", "Súkromná udalosť, bez popisu."], ["d", 5, "3.–5. 3. Alex: Oslo", "Zdieľaný kalendár tímu. Letenka potvrdená."], ["d", 7, "9. 3. 10:00 Porada s Reedom", "Daniel neprišiel."], ["d", 7, "11. 3. 18:00 N. C.", "Odovzdanie podkladov. Neuskutočnilo sa."], ["y", 2, "Bežiace procesy", "echo_sync (aktívny)\nsend_later (naplánované správy: 1)\nremote_view (pozastavený)"], ["y", 5, "História prihlásení", "3. 3. 22:40 dvarga, odhlásenie\n4. 3. 03:09 amorgan, L2-07\n9. 3. 02:15 dvarga, záloha na externý disk"], ["y", 5, "Integrita súborov", "sprava_A: v poriadku\nsprava_B: kontrolný súčet nesedí\nsprava_C: v poriadku"],["s", 8, "Majak/odkaz.txt", "15. 3. 2029. Odchádzam z majáka. Po zmiznutí som tajne hovoril s: VOVMZ. Otoč abecedu (A=Z), v termináli atbash."], ["v", 8, "CAM 2, laboratórium L2", "4. 3. 03:02 až 03:13. Postava v mikine otvára dvere kartou #114 a plače pri termináli."], ["c", 9, "Elena (po zmiznutí)", "Elena: Falšovala som, áno.\nElena: Nie kvôli Reedovi. Niekto stojí nad ním.\nElena: Trezor: mesiac (2 číslice) a posledné 2 číslice roka, keď sa testovanie naozaj začalo."], ["x", 10, "zmluva_dodatok", "2. 11. 2027. Moduly Mesto a Nábor objednáva a platí L. K. Reed iba dodáva."], ["w", 10, "Register: Civic Score, história", "Zapísaná 2028, zmluvy podpisovala vopred. Splnomocnenkyňa a neskôr konateľka: Lena Kast."], ["v", 10, "CAM 1, vestibul", "1. 3. 16:20. Reed víta ženu s menovkou L. Kast a sám jej drží dvere."], ["x", 10, "nahravka_prepis", "Kast: „Skóre predáme skôr, než sa niekto spýta.“ Reed: „A Varga?“ Kast: „Ten sa nespýta dvakrát.“"], ["v", 11, "CAM 5, zadný vchod", "9. 3. 02:40. Muž s ruksakom a žena nastupujú do auta Viktora Hala."]];
+const KEY_EVIDENCE=new Set(D.map((d,i)=>[1,2,9,10,12,13,14,15,16,17].includes(i)||['Archive/zmluva_civic.txt','História prihlásení','Integrita súborov','CAM 2, laboratórium L2','zmluva_dodatok','Register: Civic Score, história','CAM 1, vestibul','nahravka_prepis','CAM 5, zadný vchod'].includes(d[2])?i:-1).filter(i=>i>=0));
+const PZ={2:['V ktorom roku sa ECHO naozaj začalo testovať?',['2027'],'Porovnaj verejné tvrdenia s internou poštou.','Mail od HR hovorí o prvom výročí.','Odpoveď: 2027'],
+3:['Dešifruj slovo od UNKNOWN.',['archiv','archív'],'V termináli existuje príkaz decode.','ECHO má 4 písmená, posun je 3.','Napíš: decode DUFKLY 3 → ARCHIV'],
+4:['Ktorá správa je sfalšovaná? (A, B, C)',['b'],'Pozri čas a účet poslednej zmeny.','Jedna zmena vznikla v noci cudzím účtom a otočila záver.','Odpoveď: B'],
+5:['Kto ju sfalšoval? (priezvisko)',['novak','novák'],'Účet nie je to isté ako človek.','Porovnaj číslo karty pri dverách so zoznamom kariet.','Odpoveď: Novak'],
+6:['Koľko ľudí ECHO ohodnotilo bez súhlasu? (súčet)',['42000','42 000'],'Sú tri fragmenty.','Súbory, Mail a Prehliadač.','12 400 + 8 350 + 21 250 = 42000'],
+7:['Kde sa Daniel skrýva? (jedno slovo)',['majak','maják'],'Signál je v Morseovej abecede.','Použi tabuľku pod nahrávkou.','Odpoveď: maják'],
+8:['S kým Daniel tajne hovoril po zmiznutí?',['elena'],'Pozri nový súbor.','Atbash: A↔Z, B↔Y.','atbash VOVMZ → Elena'],
+9:['Zadaj štvormiestny kód trezora.',['0927'],'Elena vysvetľuje formát.','Pozri mail od HR o výročí.','September 2027 → 0927'],
+10:['Kto stojí nad Reedom? (priezvisko)',['kast'],'Otvor Trezor.','Spoj iniciály s registrom a kamerou.','Odpoveď: Kast'],
+11:['Zoraď od najstaršej (4 písmená): A signál z majáka, B sfalšovaná správa, C zmluvný dodatok, D odchod Daniela',['cbda'],'Každá udalosť má dátum.','Trezor, Súbory, Kamery, foto.','C B D A']};
+const END={verdict:['THE VERDICT','Súd prijal úplný spis. Kast a Reed sú obžalovaní, Elena svedčí a Daniel sa vracia pod ochranou.'],
+deal:['THE DEAL','Kast zaplatila. Máš peniaze, Sofia nemá brata a o tebe vznikol nový profil so skóre.'],
+echo:['THE NEW ECHO','Prístup si nechávaš. Najprv chceš len pomáhať. O mesiac rozhoduješ o cudzích životoch ty.'],
+light:['THE LAST LIGHT','Voláš Danielovi. S Elenou a Viktorom odovzdáte kľúč súdu a ECHO zhasne. Sofia otvorí bratovi dvere, Bruno ho spozná prvý.'],truth:['THE TRUTH','Nina zverejnila overené dôkazy a mená obetí ochránila. NEXORA čelí vyšetrovaniu. O týždeň ti zazvoní telefón: „Tu Daniel. Ďakujem.“'],
+silence:['THE SILENCE','Dôkazy neprešli, alebo zmizli. ECHO dostalo nové meno a beží ďalej. Sofia stále čaká.'],
+wrong:['THE WRONG SUSPECT','Článok obvinil nevinného. Po vyvrátení jediného omylu verejnosť odmietla všetko ostatné a skutočný vinník zmazal stopy.'],
+leak:['THE LEAK','Zverejnil si surové dáta. Pravda vyšla najavo, ale s ňou aj skóre 42 000 ľudí. Niektorí prišli o prácu.'],
+unknown:['THE UNKNOWN','Na majáku čakajú Daniel a Viktor Hale. Prvú správu poslal Viktor na Danielovu žiadosť. Spolu odovzdávate dôkazy súdu aj s kľúčom, ktorý ECHO natrvalo vypne.']};
+const $=q=>document.querySelector(q),root=$('#root'),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let S,slot=1,ac,mute=false,z=1,vol=1,ag,mode=1,log='Napíš help.\n';
+const fresh=()=>({v:1,ch:1,pins:[],note:'',wrong:0,hints:0,hint:{},told:false,secret:false,end:null,mode,elena:false});const mig=o=>clean(o);
+const plain=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype;
+const nat=(x,max=1000000)=>Number.isInteger(x)&&x>=0&&x<=max;
+const valid=o=>plain(o)&&o.v===1&&nat(o.ch,12)&&o.ch>=1&&Array.isArray(o.pins)&&o.pins.length<=D.length&&o.pins.every(i=>nat(i,D.length-1)&&!!D[i][2]&&(o.end||D[i][1]<=o.ch))&&typeof o.note==='string'&&o.note.length<=100000&&nat(o.wrong)&&nat(o.hints)&&plain(o.hint)&&Object.values(o.hint).every(n=>nat(n,3))&&typeof o.told==='boolean'&&typeof o.secret==='boolean'&&(o.end===null||Object.hasOwn(END,o.end));
+function clean(o){
+ const n={...fresh(),ch:o.end?12:o.ch,pins:[...new Set(o.pins)],note:o.note,wrong:o.wrong,hints:o.hints,hint:{},told:o.told,secret:o.secret,end:o.end,mode:[0,1,2].includes(o.mode)?o.mode:1,elena:o.elena===true,ng:o.ng===true,side:o.side===true,sq:nat(o.sq,2)?o.sq:0,time:nat(o.time,100000000)?o.time:0,proto:nat(o.proto,3)?o.proto:0,dlg:{},tr:{},con:{},done:{}};
+ for(const [k,v] of Object.entries(o.hint))if(/^(?:[1-9]|1[0-2])$/.test(k))n.hint[k]=v;
+ for(const [k,v] of Object.entries(plain(o.dlg)?o.dlg:{}))if(/^\d+$/.test(k)&&DL[+k]&&nat(v,DL[+k][3].length-1))n.dlg[k]=v;
+ for(const w of Object.keys(CF)){if(Number.isInteger(o.tr?.[w])&&Math.abs(o.tr[w])<=100)n.tr[w]=o.tr[w];if(Array.isArray(o.con?.[w]))n.con[w]=[...new Set(o.con[w].filter(i=>nat(i,D.length-1)&&D[i][2]))];}
+ for(const k of ['rec1','rec2','tl','side'])if(o.done?.[k]===true||o.done?.[k]===1)n.done[k]=1;
+ return n;
+}
+const load=()=>{try{const o=JSON.parse(localStorage.getItem('uf'+slot));return valid(o)?mig(o):null}catch{return null}};
+const save=()=>{try{localStorage.setItem('uf'+slot,JSON.stringify(S))}catch{console.warn('Save unavailable');}};
+function beep(f=520,d=.08,t=0){if(mute)return;try{ac=ac||new AudioContext();if(ac.state==="suspended")ac.resume().catch(()=>{});const o=ac.createOscillator(),g=ac.createGain();g.gain.value=.05*vol;o.frequency.value=f;o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d)}catch{}}
+function boot(){root.innerHTML='<div id="scr"><pre class="ok">ECHO OS 2.0\nKontrola disku…\nObnova profilu dvarga…</pre><button onclick="lock()">Preskočiť</button></div>';setTimeout(()=>{if($('#scr pre'))lock()},2200)}
+function card(){if(!$('#desk'))return;const c=document.createElement('div');c.className='card';c.innerHTML=`<h1>Kapitola ${S.ch}<br>${CH[S.ch]}</h1>`;c.onclick=()=>c.remove();root.append(c);setTimeout(()=>c.remove(),2000)}
+function ambient(){if(ag){ag.o.stop();ag=null;return}try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume().catch(()=>{});}catch{return}const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=55;g.gain.value=mute?0:.02*vol;o.connect(g).connect(ac.destination);o.start();ag={o,g}}
+function menu(){const has=load();root.innerHTML=`<div id="scr"><h1>UNKNOWN FILES<br><small>The Missing Signal</small></h1><p>Rok 2029. Výskumník Daniel Varga zmizol a ty máš kópiu jeho počítača.</p>
+<p>Pozícia: ${[1,2,3,4,5].map(i=>`<button onclick="slot=${i};menu()">${i}${i==slot?' ✓':''}</button>`).join('')}</p>
+<button onclick="S=fresh();if(!load()||this.dataset.ok){resetTransient();save();boot()}else{this.dataset.ok=1;this.textContent='Prepísať pozíciu? Ťukni znova'}">Nová hra</button>${has?'<button onclick="S=load();resetTransient();S.ch>1?desktop():lock()">Pokračovať</button>':''}
+<button onclick="mute=!mute;if(ag)ag.g.gain.value=mute?0:.02*vol;this.textContent=mute?'Zvuk: vypnutý':'Zvuk: zapnutý'">Zvuk: ${mute?'vypnutý':'zapnutý'}</button><p>Obtiažnosť novej hry: ${['Príbeh','Detektív','Hardcore'].map((n,i)=>`<button onclick="mode=${i};menu()">${n}${i==mode?' ✓':''}</button>`).join('')}</p><button onclick="ambient()">Ambient zap./vyp.</button><label>Hlasitosť <input type="range" min="0" max="2" step=".1" value="${vol}" oninput="vol=+this.value;if(ag)ag.g.gain.value=mute?0:.02*vol"></label><p><label>Importovať uloženú hru <input type="file" accept=".json" onchange="imp(this.files[0])"></label></p>
+<p>Ako hrať: čítaj súbory a správy, pripínaj dôkazy a odpovede zadávaj v aplikácii Prípad. Fiktívny príbeh.</p></div>`}
+async function imp(f){if(!f)return;try{if(f.size>1000000)throw Error('size');const o=JSON.parse(await f.text());if(!valid(o))throw 0;if(load()&&!confirm(EN?'Replace this save slot?':'Prepísať aktuálnu ukladaciu pozíciu?'))return;S=mig(o);save();menu()}catch{alert('Súbor nie je platná uložená hra.')}}
+function lock(){root.innerHTML=`<div id="scr"><h1>ECHO OS</h1><p class="red">UNKNOWN: Ak toto čítaš, už som sa asi nemohol vrátiť. Never všetkému.</p><p>Notifikácia od Sofie: „Dano, náš Bruno je u nás od leta 2014 a stále kradne ponožky!“</p><p>Nápoveda k heslu: pes + rok</p><input id="pw" type="password" aria-label="Heslo"><button onclick="if($('#pw').value.trim().toLowerCase()=='bruno2014'){S.ch=2;save();beep(880);desktop()}else{this.textContent='Nesprávne heslo, skús znova'}">Prihlásiť</button><button onclick="this.textContent='meno psa malými písmenami + 2014'">Pomoc</button></div>`}
+function desktop(){clearInterval(tm);z=1;root.innerHTML=`<div id="desk">${Object.entries(APPS).map(([k,n])=>`<button onclick="openW('${k}')">${n}</button>`).join('')}<button onclick="menu()">Menu</button></div><div id="bar"><button class="home" onclick="menu()">Menu</button>${Object.entries(APPS).map(([k,n])=>`<button onclick="openW('${k}')">${n}</button>`).join('')}<span id="clk"></span></div>`;openW('k')}
+function raise(w){if(z>8000){const a=[...document.querySelectorAll('.win')].sort((x,y)=>Number(x.style.zIndex)-Number(y.style.zIndex));z=1;a.forEach(x=>x.style.zIndex=++z)}w.style.zIndex=++z}
+function openW(k){if(!Object.hasOwn(APPS,k)||!S)return;beep();let w=$('#w'+k);if(!w){w=document.createElement('section');w.className='win';w.id='w'+k;const n=document.querySelectorAll('.win').length;w.style.left=Math.max(0,Math.min(130+n*24,innerWidth-Math.min(620,innerWidth*.9)))+'px';w.style.top=Math.max(0,Math.min(20+n*20,innerHeight*.16))+'px';
+w.innerHTML=`<header><b>${APPS[k]}</b><button aria-label="Minimalizovať">–</button><button aria-label="Maximalizovať">□</button><button aria-label="Zavrieť">×</button></header><div></div>`;root.append(w);
+const [mi,ma,cl]=w.querySelectorAll('button');mi.onclick=()=>w.hidden=true;ma.onclick=()=>w.classList.toggle('max');cl.onclick=()=>w.remove();
+const h=w.firstChild;h.onpointerdown=e=>{if(e.target.tagName=='BUTTON'||innerWidth<701)return;const x=e.clientX-w.offsetLeft,y=e.clientY-w.offsetTop;h.setPointerCapture(e.pointerId);h.onpointermove=m=>{w.style.left=Math.max(0,Math.min(m.clientX-x,innerWidth-w.offsetWidth))+'px';w.style.top=Math.max(0,Math.min(m.clientY-y,innerHeight-56-w.offsetHeight))+'px'};h.onpointerup=()=>h.onpointermove=null};w.onpointerdown=()=>raise(w)}
+w.hidden=false;w.style.display='';raise(w);draw(k)}
+const item=(d,i)=>`<details><summary>${d[2]}</summary><pre>${d[3]}</pre><button onclick="pin(${i})">${S.pins.includes(i)?'Odopnúť':'Pripnúť dôkaz'}</button></details>`;
+function pin(i){if(!D[i]?.[2]||D[i][1]>S.ch)return;S.pins=S.pins.includes(i)?S.pins.filter(x=>x!=i):[...S.pins,i];save();beep(700);document.querySelectorAll('[onclick="pin('+i+')"]').forEach(b=>b.textContent=S.pins.includes(i)?'Odopnúť':'Pripnúť dôkaz');if($('#wn'))draw('n');if($('#wk')&&S.ch<12)draw('k')}
+function draw(k){const b=$('#w'+k+'>div');if(!b)return;let h=D.map((d,i)=>d[0]==k&&d[1]<=S.ch?item(d,i):'').join('');
+if(k=='k'){const q=PZ[S.ch],n=S.hint[S.ch]||0;h=`<h3>Kapitola ${S.ch}: ${CH[S.ch]}</h3><p>Postup ${(S.end?100:Math.round((S.ch-1)/12*100))} % | dôkazy ${S.pins.length} | nápovedy ${S.hints}</p>`+
+(S.end?`<h2>${END[S.end][0]}</h2><p>${END[S.end][1]}</p><p>Hodnotenie: ${Math.max(1,5-S.wrong*2-(S.hints>3)-(S.pins.length<5))}/5</p><p>Odhalené tajomstvá: ${25*[S.secret,S.elena,S.proto==3,S.pins.length>=8].filter(Boolean).length} %</p><button onclick="if(confirm(EN?'Start over?':'Začať odznova?')){S=fresh();resetTransient();W('uf_cp'+slot,{});save();menu()}">Hrať znova</button><p class="ok">Úspechy: ${meta.ach.join(", ")}</p>`:
+q?`<p>${q[0]}</p><input id="ans" aria-label="Odpoveď" onkeydown="if(event.key==='Enter')solve(this.value)"><button onclick="solve($('#ans').value)">Overiť</button><button onclick="hint()">Nápoveda ${n}/${[3,3,1][S.mode]}</button>${q.slice(2,2+n).map(t=>`<p>${t}</p>`).join('')}<p id="fb" class="red"></p>`:
+`<h3>Vyšetrovací protokol</h3>${[['Kto sfalšoval správu?',['reed','novak','morgan']],['Kto hodnotenie objednal?',['reed','hale','kast']],['Aký bol motív objednávky?',['pomsta','zisk','chyba']]].map(([q,v],i)=>`<p>${q} <select id="p${i+1}"><option value="">vyber</option>${v.map(x=>`<option value="${x}">${x}</option>`).join('')}</select></p>`).join('')}<p>Čo urobíš s dôkazmi?</p>${[['nina','Odovzdať Nine'],['court','Odovzdať súdu'],['leak','Zverejniť všetko'],['silence','Zmazať'],['deal','Predať Kast'],['echo','Nechať si ECHO']].concat(S.secret?[['unknown','Ísť za UNKNOWN']]:[],S.secret&&S.elena?[['light','Zavolať Danielovi']]:[]).map(([v,t])=>`<button onclick="decide('${v}')">${t}</button>`).join('')}`)+
+`<hr><button onclick="save();this.textContent='Uložené'">Uložiť</button><button onclick="exp()">Exportovať JSON</button>`}
+if(k=='a')h=S.ch<7?'<p>Zatiaľ tu nie sú žiadne nahrávky.</p>':`<svg viewBox="0 0 300 160" role="img" aria-label="Fotografia majáka"><rect width="300" height="160" fill="#0d1a26"/><path d="M150 40L300 5V60Z" fill="#e8d99a" opacity=".3"/><path d="M135 140L142 45H158L165 140Z" fill="#aab4ba"/><path d="M0 140Q80 120 150 140T300 135V160H0Z" fill="#1f3b45"/></svg><p>foto_0314.jpg, 14. 3. 2029, poloha skrytá</p><button onclick="morse()">Prehrať signál</button><pre>Prepis: -- .- .--- .- -.-\nA .-  E .  J .---  K -.-  M --  O ---  T -</pre>`;
+if(k=='n')h='<p>Pripnuté dôkazy</p>'+(S.pins.map(i=>item(D[i],i)).join('')||'<p>Zatiaľ nič. Otvor správu alebo súbor a pripni ho.</p>')+'<p>Hypotézy a súvislosti</p><textarea onfocus="this.value=S.note" oninput="S.note=this.value;save()"></textarea>';
+if(k=='p')h='<p>Danielova poznámka: Skryté veci začínajú bodkou. ls -a</p><textarea onfocus="this.value=S.note" aria-label="Moje poznámky" oninput="S.note=this.value;save()"></textarea>';
+if(k=='t')h=`<pre>${esc(log)}</pre><input aria-label="Príkaz" autocapitalize="off" onkeydown="if(event.key=='Enter')cmd(this.value)"><button onclick="cmd(this.previousElementSibling.value)">Spustiť</button>`;
+b.innerHTML=h||'<p>Zatiaľ prázdne.</p>';const t=b.querySelector('textarea');if(t)t.value=S.note}
+function hint(){const n=S.hint[S.ch]||0;if(n<[3,3,1][S.mode]){S.hint[S.ch]=n+1;S.hints++;save()}draw('k')}
+function solve(a){a=a.trim().toLowerCase();if(!PZ[S.ch]||S.end)return false;let ok=PZ[S.ch][1].includes(a);if(!ok&&S.ch==5&&['reed','morgan','hale'].includes(a)){S.wrong++;ok=true}
+if(!ok){const f=$('#fb');if(f)f.textContent='To nesedí s dôkazmi. Skús znova.';beep(180,.25);return false}S.ch++;save();card();beep(660);beep(990,.15,.1);Object.keys(APPS).forEach(draw);return true}
+function relevant(){return S.pins.filter(i=>KEY_EVIDENCE.has(i)).length}
+function decide(v,p=[1,2,3].filter(i=>$('#p'+i)?.value==['novak','kast','zisk'][i-1]).length){if(S.ch!==12||S.end||!['nina','court','leak','silence','deal','echo','unknown','light'].includes(v)||(v==='unknown'&&!S.secret)||(v==='light'&&!(S.secret&&S.elena)))return;S.proto=p;S.end=v=='nina'?(S.wrong?'wrong':relevant()<5||S.told||p<2?'silence':'truth'):v=='court'?(S.wrong?'wrong':p<3||relevant()<8?'silence':'verdict'):v=='light'&&p<3?'unknown':v;save();draw('k')}
+function morse(){let t=0;for(const c of '-- .- .--- .- -.-'){const d=c=='-'?.3:.1;if(c!=' ')beep(600,d,t);t+=c==' '?.3:d+.1}}
+function cmd(x){const [c,...a]=x.trim().split(/\s+/),f=D.filter(d=>d[0]=='s'&&d[1]<=S.ch);let o='Neznámy príkaz. Skús help.';
+if(c=='help')o='ls [-a], cat <súbor>, decode <text> <posun>, atbash <text>, unlock <odpoveď>, status, logs, verify, whoami, clear';
+if(c=='ls')o=f.map(d=>d[2]).join('\n')+(a[0]=='-a'?'\n.signal\n.elena':'');
+if(c=='atbash'&&a[0])o=a[0].toUpperCase().replace(/[A-Z]/g,l=>String.fromCharCode(155-l.charCodeAt(0)));
+if(c=='cat'&&a[0]=='.elena'){if(S.ch>=11){S.elena=true;save();o='Elena ho 9. 3. odviedla do bezpečia. Falšovala, aby Kast uverila, že je po všetkom. Danielovo číslo: uložené.';draw('k')}else o='Súbor je ešte zamknutý.'}else if(c=='cat'){if(a[0]=='.signal'){if(S.ch>=7){S.secret=true;save();o='UNKNOWN = V. Hale. „Nesledoval som ho. Strážil som ho.“';draw('k')}else o='Súbor je ešte zamknutý.'}else o=f.find(d=>d[2]==a.join(' '))?.[3]||'Súbor sa nenašiel.'}
+if(c=='decode'&&a[0])o=a[0].toUpperCase().replace(/[A-Z]/g,l=>String.fromCharCode((l.charCodeAt(0)-65-(+a[1]||0)%26+52)%26+65));
+if(c=='unlock')o=solve(a.join(' '))?'Prijaté.':'Zamietnuté.';
+if(c=='status')o=`Kapitola ${S.ch}/12, dôkazy ${S.pins.length}`;if(c=='whoami')o='hosť v profile dvarga';
+if(c=='logs'||c=='verify')o=S.ch<5?'Záznamy sú zamknuté.':c=='logs'?D[12][3]:'sprava_B.txt: kontrolný súčet NESEDÍ';
+log=c=='clear'?'':log+'> '+x+'\n'+o+'\n';draw('t');$('#wt input')?.focus()}
+function exp(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='unknown-files-save.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+setInterval(()=>{const c=$('#clk');if(c)c.textContent=new Date().toLocaleTimeString('sk',{hour:'2-digit',minute:'2-digit'})},1000);
+if('serviceWorker'in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('service-worker.js').catch(()=>{});
+</script><script>
+const J=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},W=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const rawMeta=J('uf_meta');const meta={ach:Array.isArray(rawMeta?.ach)?[...new Set(rawMeta.ach.filter(x=>typeof x==='string'))]:[],ends:Array.isArray(rawMeta?.ends)?[...new Set(rawMeta.ends.filter(x=>Object.hasOwn(END,x)))]:[]};
+const st=()=>{S.dlg??={};S.tr??={};S.con??={};S.done??={};S.time??=0};
+const DL=[
+['Elena',3,'Počula som, že máš jeho disk. Našiel si niečo?',[['Povedať jej všetko','Ďakujem za dôveru. Pošli mi všetko.',1,'told'],['Zatiaľ nič','Rozumiem. Buď opatrný.',0],['Prečo sa pýtaš?','Lebo sa bojím, čo tam je.',-1]]],
+['Elena',5,()=>S.told?'Videla som, čo si poslal. Niečo by som radšej nevidela.':'Nepovedal si mi nič. Neveríš mi, však?',[['Si v tom namočená?','Viac, než by som chcela.',0],['Chcem ti veriť','Tak mi daj čas do rána.',1]]],
+['Alex',4,'To ty máš Danov disk? Moje meno tam asi uvidíš.',[['Porozprávaj mi o tom','Heslá som nestrážil. To je moja chyba.',1],['Si podozrivý','Super. Ďalší, kto číta len logy.',-2]]],
+['Alex',5,'Tie logy vyzerajú zle, ja viem.',[['Komu si dal heslo?','Tomu, kto pri mne stál, keď horel server.',1],['Nahlásim ťa','Tak nahlás. Končím.',-2]]],
+['Reed',6,'Máte niečo, čo patrí firme.',[['Chcem vysvetlenie','Vysvetlenia sú drahé.',0],['Dohodneme sa?','Rozumný prístup.',1],['Uvidíme sa na súde','Ste si istý, že sa tam dostanete?',-1]]],
+['Viktor',7,'Chcete vedieť, čím som bol pre Daniela?',[['Áno, verím vám','Pozrite sa na skryté súbory.',1],['Sledovali ste ho','Strážil som ho. To je rozdiel.',-1]]],
+['Viktor',2,'Toto ste už raz čítali, však? Kast má spis aj na vás.',[['Čo v ňom je?','Predpoveď, že to vzdáte. Sklamte ju.',1],['Nechajte ma','Presne to tam píšu.',0]],'ng'],
+['Sofia',3,'Povedz mi pravdu. Je to zlé?',[['Ešte neviem, ale nevzdám to','Ďakujem. To mi stačí.',1],['Priprav sa na najhoršie','To som nechcela počuť.',-1]]],
+['Nina',7,'Komu mám veriť, vám alebo NEXORE?',[['Dokumentom, nie mne','Správna odpoveď.',1],['Zverejnite to hneď','Bez overenia? Nie.',-1]]]];
+const CF={Elena:{'System Logs/pristupy.log':['Karta #114 je moja. Vypočuj ma, kým ma odsúdiš.',1],'Archive/zmluva_civic.txt':['Podpísala som to. Bola som hlúpa a hrdá.',1]},
+Alex:{'Alex Morgan: Nebol som to ja':['Stojím si za tým. Oslo je v kalendári.',1],'System Logs/pristupy.log':['Pozri dvere o 03:01. To nie je moja karta.',0]},
+Reed:{'zmluva_dodatok':['Kde ste to vzali? Bez právnika nepoviem nič.',-1],'CAM 1, vestibul':['Návštevy nekomentujem.',-1]},
+Viktor:{'CAM 5, zadný vchod':['Áno, odviezol som ich. Nech to ostane medzi nami.',2]},
+Sofia:{'Daniel → Sofia (koncept)':['Toto mi nikdy neposlal. Ďakujem.',2]},
+Nina:{'Archive/sprava_B.txt':['Porovnajte ho s verziou A a máme titulok.',1]}};
+let opened,cam=0,fr=0,tm,pick={},msg='';
+function resetTransient(){clearInterval(tm);opened=null;cam=0;fr=0;pick={};msg='';log=EN?'Type help.':'Napíš help.';z=1}
+function chat(b){let h='';for(const w of Object.keys(CF)){const ns=DL.map((n,i)=>[n,i]).filter(([n])=>n[0]==w&&(n[4]?S[n[4]]:n[1]<=S.ch));if(!ns.length)continue;const t=+S.tr[w]||0;
+h+=`<details data-w="${w}" ${opened==w?'open':''}><summary>${w}: živý chat (dôvera ${t})</summary>`;
+if(t<=-2){h+=`<p class="red">Kontakt ťa zablokoval.</p></details>`;continue}
+for(const [n,i] of ns){const c=n[3][S.dlg[i]];h+=`<p>${w}: ${typeof n[2]=='function'?n[2]():n[2]}</p>`;if(c)h+=`<p class="ok">Ty: ${c[0]}</p><p>${w}: ${c[1]}</p>`;else{h+=n[3].map((o,j)=>`<button onclick="say(${i},${j})">${o[0]}</button>`).join('');break}}
+for(const p of S.con[w]||[])h+=`<p class="ok">Ty: dôkaz „${D[p]?.[2]}“</p><p>${w}: ${CF[w][D[p]?.[2]]?.[0]||'To so mnou nesúvisí.'}</p>`;
+h+=(S.pins.length?`<select aria-label="Dôkaz">${S.pins.map(p=>`<option value="${p}">${D[p][2]}</option>`).join('')}</select><button onclick="confront('${w}',this.previousElementSibling.value)">Konfrontovať</button>`:'<p>Na konfrontáciu si pripni dôkaz.</p>')+'</details>'}
+b.insertAdjacentHTML('beforeend',h)}
+function reply(w){opened=w;draw('c');const l=[...document.querySelectorAll(`details[data-w="${w}"]>p:not([class])`)].pop();if(!l)return;const x=l.innerHTML;l.textContent=w+' píše…';setTimeout(()=>{l.innerHTML=x;beep(760)},900)}
+function say(i,j){const [w,ch,,o,flag]=DL[i]||[];const c=o?.[j];if(!c||S.dlg[i]!==undefined||(flag?!S[flag]:S.ch<ch)||(+S.tr[w]||0)<=-2)return;S.dlg[i]=j;S.tr[w]=(+S.tr[w]||0)+c[2];if(c[3])S[c[3]]=true;save();reply(w)}
+function confront(w,p){p=+p;if(!Object.hasOwn(CF,w)||!S.pins.includes(p)||(+S.tr[w]||0)<=-2)return;const a=S.con[w]??=[];if(a.includes(p))return;a.push(p);S.tr[w]=(+S.tr[w]||0)+(CF[w][D[p][2]]?.[1]??-1);save();reply(w)}
+const ORD={rec1:['Zmazaný e-mail od Eleny',4,['Daniel, ak toto','nájdu, povedz, že','som to urobila sama.','Kast má na mňa spis.','Má ho na každého.']],
+rec2:['Poškodený záznam servera',7,['Kľúč ECHO bol','rozdelený na dve časti.','Prvú má dvarga,','druhú dostal','V. H.']]};
+function lab(b){b.innerHTML=Object.entries(ORD).filter(([,o])=>o[1]<=S.ch).map(([id,[t,,f]])=>{const p=pick[id]||0;return`<h3>${t}</h3>`+(S.done[id]?`<p class="ok">${f.join(' ')}</p>`:`<p>${f.slice(0,p).join(' ')} …</p>`+[3,0,4,2,1].filter(i=>i>=p).map(i=>`<button onclick="frag('${id}',${i})">${f[i]}</button>`).join(''))}).join('')||'<p>Zatiaľ nie je čo obnovovať (od 4. kapitoly).</p>'}
+function frag(id,i){if(!Object.hasOwn(ORD,id)||S.ch<ORD[id][1]||S.done[id])return;const p=pick[id]||0;pick[id]=i==p?p+1:0;if(i!=p)beep(180,.2);if(pick[id]==ORD[id][2].length){S.done[id]=1;save();beep(900)}draw('r')}
+const TL=[['4. 3. 03:09','Niekto v L2 na Alexovom účte'],['14. 3.','Signál z majáka'],['2. 11. 2027','Dodatok o objednávke'],['9. 3. 02:40','Odchod v Halovom aute'],['1. 3. 16:20','Kast u Reeda']];
+function tl(b){b.innerHTML=S.ch<11?'<p>Časovú os zostavíš od 11. kapitoly.</p>':S.done.tl?'<p class="ok">Časová os sedí: '+['2. 11. 2027','1. 3.','4. 3.','9. 3.','14. 3.'].join(', ')+'</p>':TL.map(([t])=>`<p>${t} <select aria-label="${t}"><option></option>${TL.map(x=>x[1]).sort().map(v=>`<option>${v}</option>`).join('')}</select></p>`).join('')+`<button onclick="checkTl()">Overiť os</button><p>${msg}</p>`}
+function checkTl(){const n=[...document.querySelectorAll('#wl select')].filter((s,i)=>s.value==TL[i][1]).length;msg=`Správne: ${n}/5`;if(n==5){S.done.tl=1;save()}else{const result=$('#wl>div p:last-child');if(result)result.textContent=msg;return}draw('l')}
+const CAM=[['Čakáreň 2028',6,[['09:00',60,'Uchádzačka č. 8350 čaká.'],['09:01',60,'Obrazovka: zamietnutá ešte pred pohovorom.'],['09:05',250,'Na obale spisu je napísané: scan 8350.']]],
+['L2, 4. 3.',8,[['03:00',-1,'Chodba je prázdna.'],['03:02',245,'Postava v mikine, karta #114.'],['03:09',120,'Sadá si k terminálu.'],['03:12',120,'Utiera si oči.'],['03:14',250,'Odchádza.']]],
+['Vestibul, 1. 3.',10,[['16:18',60,'Reed čaká.'],['16:20',150,'Žena s menovkou L. Kast.'],['16:21',250,'Reed jej drží dvere.']]],
+['Zadný vchod, 9. 3.',11,[['02:38',-1,'Auto dvakrát blikne.'],['02:40',120,'Muž s ruksakom a žena.'],['02:41',265,'Auto patriace V. Halovi odchádza.']]]];
+function cctv(b){const l=CAM.filter(c=>c[1]<=S.ch);if(!l.length)return;const c=l[cam]||l[0],[t,x,d]=c[2][fr]||c[2][0];
+b.insertAdjacentHTML('afterbegin',l.map((c,i)=>`<button onclick="clearInterval(tm);cam=${i};fr=0;draw('v')">${c[0]}</button>`).join('')+`<svg viewBox="0 0 300 150" role="img" aria-label="${d}"><rect width="300" height="150" fill="#101a16"/><path d="M0 125H300M235 125V40H275V125" stroke="#5d7f6c" fill="none"/>${x<0?'':`<g fill="#9cc4aa" transform="translate(${x})"><circle cy="65" r="10"/><path d="M-12 125L-8 78H8L12 125Z"/></g>`}<text x="8" y="18" fill="#9cc4aa">REC ${t}</text></svg><p>${d}</p><button onclick="play(${c[2].length})">Prehrať</button><button onclick="clearInterval(tm)">Pauza</button><input aria-label="Posun" type="range" max="${c[2].length-1}" value="${fr}" onchange="clearInterval(tm);fr=+this.value;draw('v')">`)}
+function play(n){clearInterval(tm);if(fr>=n-1)fr=0;draw('v');tm=setInterval(()=>{if(fr>=n-1||!$('#wv'))return clearInterval(tm);fr++;draw('v')},1200)}
+const SIDE=[['Zamietací list, 3. 5. 2028','Mara Haleová, nar. 2004. Vaša žiadosť bola vyradená. Odvolanie nie je možné.'],['Export ECHO č. 8350','M. Hale | faktor: GOK | zdroj: register dlžníkov | šifra ako prvá správa od UNKNOWN'],['Register dlžníkov','Marta Halová, nar. 1974, dlh 9 800 €, iné mesto.'],['Hlasový odkaz (prepis)','Mara: „Tati, asi som naozaj zlá. Stroj to vie.“']];
+const SQ=[['Prečo ju ECHO vyradil? (jedno slovo)',['dlh']],['Komu dlh naozaj patril? (meno a priezvisko)',['marta halova','marta halová']]];
+function files(b){if(!S.side)return;const q=SQ[S.sq|0];b.insertAdjacentHTML('beforeend','<h3>Skrytý spis 8350</h3>'+SIDE.map(([t,x])=>`<details><summary>${t}</summary><p>${x}</p></details>`).join('')+(q?`<p>${q[0]}</p><input id="sa" aria-label="Odpoveď k spisu"><button onclick="side($('#sa').value)">Overiť spis</button>`:S.done.side?'<p class="ok">Viktor: „Dva roky verila, že je to jej chyba. Ďakujem.“</p>':'<p>ECHO si pomýlilo dve ženy.</p><button onclick="tell()">Povedať to Viktorovi</button>'))}
+function side(v){if(SQ[S.sq|0]?.[1].includes(v.trim().toLowerCase())){S.sq=(S.sq|0)+1;save()}else beep(180,.2);draw('s')}
+function tell(){if(!S.side||S.sq<2||S.done.side)return;S.done.side=1;S.tr.Viktor=(+S.tr.Viktor||0)+1;save();draw('s')}
+const T=()=>Object.values(S.tr),Q=()=>Object.keys(S.dlg).length;
+const ACH=[['First Evidence',()=>S.pins.length],['Digital Detective',()=>S.end=='truth'],['Case Closed',()=>S.end],['No Help Needed',()=>S.end&&!S.hints],['Hidden Truth',()=>S.secret],['The Real Culprit',()=>S.proto==3&&!S.wrong],['Prvé prihlásenie',()=>S.ch>1],['Šifrant',()=>S.ch>3],['Falzifikát',()=>S.ch>4],['Zrada',()=>S.ch>5],['Echo Hunter',()=>S.ch>7],['Pán trezoru',()=>S.ch>9],['Zberateľ',()=>S.pins.length>9],['Archivár',()=>S.pins.length>24],['Rozhovorný',()=>Q()>2],['Vypočúvanie',()=>Object.values(S.con).flat().length>2],['Master of Secrets',()=>S.secret&&S.elena&&S.done.side],['Trust Nobody',()=>T().filter(v=>v<0).length>2],['Spojenec',()=>T().some(v=>v>1)],['Prvá obnova',()=>S.done.rec1],['Data Recovery Expert',()=>S.done.rec1&&S.done.rec2],['Perfect Timeline',()=>S.done.tl],['Prípad 8350',()=>S.done.side],['Silent Observer',()=>S.end&&!Q()],['Midnight Investigator',()=>S.ch>2&&new Date().getHours()<4],['Hardcore',()=>S.end&&S.mode==2],['Druhé čítanie',()=>S.end&&S.ng],['Posledné svetlo',()=>S.end=='light'],['Tri konce',()=>meta.ends.length>2],['Completionist',()=>meta.ends.length==9]];
+function ach(){if(!S)return;st();let c=0;if(S.end&&!meta.ends.includes(S.end)){meta.ends.push(S.end);c=1}for(const [n,f] of ACH)if(!meta.ach.includes(n)&&f()){meta.ach.push(n);c=1;if($('#desk')){const d=document.createElement('div');d.className='toast';d.textContent='Úspech: '+n;root.append(d);setTimeout(()=>d.remove(),2500)}}if(c)W('uf_meta',meta)}
+function stats(b){const cp=J('uf_cp'+slot)||{},a=meta.ach.length;b.innerHTML=`<h3>${['Začínajúci vyšetrovateľ','Vyšetrovateľ','Analytik','Elitný digitálny detektív'][Math.min(3,a/8|0)]}</h3><p>Čas: ${S.time/60|0} min<br>Dokončené kapitoly: ${S.end?12:S.ch-1}/12<br>Dôkazy: ${S.pins.length}<br>Vyriešené hlavné hádanky: ${Math.max(0,S.ch-1)}/11<br>Nápovedy: ${+S.hints}<br>Nesprávne obvinenia: ${+S.wrong}<br>Zakončenia: ${meta.ends.length}/9<br>Úspechy: ${a}/30</p><p>${ACH.map(([n])=>(meta.ach.includes(n)?'✓ ':'○ ')+n).join('<br>')}</p><h3>Kontrolné body</h3>${Object.keys(cp).map(n=>`<button onclick="restore(${+n})">Kapitola ${+n}</button>`).join('')||'<p>Vzniknú po vyriešení kapitoly.</p>'}`}
+function restore(n){const o=J('uf_cp'+slot)?.[n];if(valid(o)){S=mig(o);resetTransient();save();desktop()}}
+function newPlus(){if(!S.end)return;resetTransient();S={...fresh(),ng:true,ch:2};W('uf_cp'+slot,{});save();desktop()}
+const _draw=draw;draw=k=>{const b=$('#w'+k+'>div');if(!b)return;st();ach();_draw(k);({c:chat,v:cctv,s:files,r:lab,l:tl,q:stats,
+p:b=>{if(S.ng)b.insertAdjacentHTML('beforeend','<p class="ok">Daniel, druhé čítanie: „Ak si tu znova, počúvaj Viktora v chate.“</p>')},
+k:b=>{if(S.end)b.insertAdjacentHTML('afterbegin',`<button onclick="newPlus()">New Game+</button>${S.done.side?'<p>Mara dostala nový pohovor.</p>':''}`)}})[k]?.(b);if(['s','m','w','d','y','n'].includes(k)&&b.querySelector('details')){const q=document.createElement('input');q.type='search';q.placeholder=EN?'Search records':'Hľadať v záznamoch';q.setAttribute('aria-label',q.placeholder);q.style.width='100%';q.oninput=()=>b.querySelectorAll('details').forEach(d=>d.hidden=!d.textContent.toLowerCase().includes(q.value.toLowerCase()));b.prepend(q)}};
+const _card=card;card=()=>{const c=J('uf_cp'+slot)||{};c[S.ch]=S;W('uf_cp'+slot,c);_card();ach()};
+const _boot=boot;boot=()=>{W('uf_cp'+slot,{});_boot()};
+const _dec=decide;decide=(v,p)=>{if(S.end||S.ch!==12)return;st();_dec(v,p);if(S.end=='truth'&&+S.tr.Nina<0){S.end='silence';save()}draw('k');ach()};
+const _cmd=cmd;cmd=x=>{if(/^\s*scan\b/i.test(x)){const ok=S.ch>=6&&/^\s*scan\s+8350\s*$/i.test(x);if(ok){S.side=true;save();draw('s')}log+='> '+x+'\n'+(ok?'Nájdený skrytý spis 8350. Otvor Súbory.':'Sken: bez nálezu.')+'\n';draw('t')}else _cmd(x)};
+Object.assign(APPS,{r:'Obnova dát',l:'Časová os',q:'Štatistiky'});
+setInterval(()=>{if(S&&$('#desk')&&!document.hidden){st();S.time++;if(S.time%15==0)save();ach()}},1000);
+addEventListener('keydown',e=>{if(e.key=='Escape')[...document.querySelectorAll('.win:not([hidden])')].sort((a,b)=>b.style.zIndex-a.style.zIndex)[0]?.remove()});
+</script><script>
+const EN=J('uf_lang')=='en';
+function setLang(){W('uf_lang',EN?'sk':'en');location.reload()}
+if(EN){document.documentElement.lang='en';
+const X=`Daniel → Sofia (draft)^12 Feb 2029~Sofi, something at work is wrong. If anything happens, never trust anyone from NEXORA just because they are kind.
+Marcus Reed: Dates^15 Jan 2029~Daniel, officially ECHO launches in March 2029. We do not mention earlier tests. M. R.
+HR: Team anniversary^3 Sep 2028~Thank you, ECHO team, for the first year of test operation (started September 2027).
+nexora.sys – News^“ECHO: a new era of prediction. Development and testing begin in 2029.”
+Company register^NEXORA Systems, director Marcus Reed. Subsidiary: Civic Score Ltd. (registered 2028).
+Personal/diary.txt^Elena helps me, she is the only one I trust. Viktor from security watches me. Or guards me?
+UNKNOWN^You are in. I encrypted where to look: DUFKLY~The shift is the number of letters in the project name minus one.
+Sofia^Police say he left on his own. Daniel would never leave Bruno without saying goodbye.
+Elena^I heard you have his drive. Found anything? I am on your side.
+Archive/report_A.txt^Author: D. Varga | changed 10 Feb 2029 18:20 (dvarga)~Conclusion: People were scored WITHOUT consent.
+Archive/report_B.txt^Author: D. Varga | changed 4 Mar 2029 03:12 (amorgan)~Conclusion: Everyone gave consent.
+Archive/report_C_draft.txt^Author: D. Varga | changed 8 Feb 2029 22:05 (dvarga)~Note: add proof of the missing consents.
+System Logs/access.log^04 Mar 03:01 lab L2 door: card #114~04 Mar 03:09 login amorgan, terminal L2-07~04 Mar 03:14 logout
+Alex Morgan: It was not me^6 Mar 2029~3 to 5 March I was at a conference in Oslo. I once dictated my password to a teammate when the server was on fire.
+Intranet – cards^#101 M. Reed | #108 A. Morgan | #114 E. Novak | #120 V. Hale
+ECHO/fragment_1.dat^Pilot “City”: 12 400 residents scored by behaviour. Consent: none.
+Fragment 2 (attachment)^Module “Hiring”: 8 350 applicants quietly rejected. Consent: none.
+Anonymous blog^Fragment 3: an insurer got scores of 21 250 clients who have no idea. ECHO does not predict. It decides.
+Nina Cross^My newsroom is ready. I need at least 5 relevant pinned pieces of evidence or the lawyers will block it.
+UNKNOWN^Daniel left a signal. Listen to it in Audio and photo.
+^
+Welcome to NEXORA^HR, 4 Jun 2027~Daniel, you are joining research. Elena will mentor you.
+Elena: Lunch?^7 Jun 2027~I will show you the only drinkable coffee here.
+Marcus: Great work^2 Oct 2027~Your model beats expectations. The client is thrilled. Which client, never mind for now.
+[Sent] Question about data^5 Oct 2027~Marcus, where are the test profiles from? They do not look synthetic.
+Marcus: Re: Question about data^5 Oct 2027~They are anonymised. Focus on the model.
+[Spam] You won a holiday^1 Dec 2028~Click and confirm your password. Daniel did not click.
+Mum: Sunday^7 Jan 2029~Coming for lunch? Sofia says you do not sleep.
+Viktor: Parking^20 Jan 2029~Your car was in the management zone. And wear your badge visibly.
+Alex: New passwords^28 Jan 2029~Change your password monthly. (Yes, me too. Sometimes.)
+[Deleted] Elena: Delete it^3 Feb 2029~You never saw that consent spreadsheet. Please. For both of us.
+Nina Cross: Discreet^6 Feb 2029~I got an anonymous tip about Civic Score. Can you confirm anything?
+[Sent] Re: Discreet^9 Feb 2029~I will confirm once I have documents. By March.
+Marcus: Promotion^11 Feb 2029~Elena, the head of research offer stands if the project stays clean. (forwarded by mistake)
+Sofia: Are you OK?^16 Feb 2029~Yesterday you kept looking out as if someone stood there.
+Insurer: Invoice^18 Feb 2029~Thank you for the client scores. Payment goes to Civic Score.
+Elena: I can help^24 Feb 2029~Send me the report before you hand it over, I will check it.
+[Sent] Report^25 Feb 2029~Elena, here it is. You are the only one getting it.
+[Draft] For Nina^1 Mar 2029~Attachments: report, access logs, three modules. Send 11 March.
+IT: Warning^4 Mar 2029~Login amorgan from L2-07 at 03:09. If this was not you, contact us.
+[Deleted] V.^5 Mar 2029~Someone was in L2 at night. Do not write from work. P3, as before.
+Marcus: Security^7 Mar 2029~Viktor, I want a daily report on Varga.
+Viktor: Re: Security^7 Mar 2029~Understood. Nothing unusual so far.
+HR: Absence^10 Mar 2029~Colleague Varga is on personal leave. Do not talk to the media.
+Nina: Where are you?^11 Mar 2029~I waited two hours. If you are in danger, do not go home.
+Elena: Sorry^12 Mar 2029~I did not want it to go this far. (never sent)
+Mum (history)^Mum: Have you eaten?~Daniel: Yes.~Mum: Bread does not count.~Daniel: Two breads.~Mum: Bruno waited at the door.~Daniel: I will come this weekend.~Mum: You said that last time.~Daniel: This time for real.
+Group: ECHO team^Alex: Server is on fire again.~Elena: Literally?~Alex: Not yet.~Marcus: Demo is Friday.~Daniel: The model still makes mistakes.~Marcus: The client wants results, not mistakes.~Elena: We will make it.~Alex: (message deleted)
+Marcus (history)^Marcus: I hear you are asking questions.~Daniel: About consent.~Marcus: Legal has it.~Daniel: May I see it?~Marcus: No need.~Daniel: I insist.~Marcus: Consider what the company did for you.~Marcus: (message deleted)
+Alex (history)^Alex: I need your token.~Daniel: Passwords are not shared.~Alex: Tell that to me last summer.~Daniel: Who did you give yours to?~Alex: Someone I trust.~Daniel: Who?~Alex: When it was on fire, only she was there.~Alex: (message deleted)
+Elena (history)^Elena: You look tired.~Daniel: Did you know about the consents?~Elena: Who told you?~Daniel: That is not an answer.~Elena: My name is on some things too.~Daniel: Then let us fix it.~Elena: Give me time.~Elena: And send nothing without me.
+Viktor (history)^Viktor: Do not go to the car park alone.~Daniel: Is that a threat?~Viktor: A warning.~Daniel: Why would I trust you?~Viktor: A machine rejected my daughter. Nobody knew why.~Daniel: The Hiring module.~Viktor: Now I know.~Daniel: P3 at nine.
+Nina (history)^Nina: No proof, no story.~Daniel: You have my word.~Nina: I trusted a word once and ruined an innocent man.~Daniel: You will get documents.~Nina: And victims’ names?~Daniel: Blacked out.~Nina: Deal. 11 March.~Daniel: If I do not come, wait.
+Sofia (last messages)^Daniel: Can you take Bruno?~Sofia: Again?~Daniel: Please.~Sofia: You promised to stop vanishing.~Daniel: I will call on 8 March.~Sofia: (missed call, 8 Mar 23:40)~Sofia: Sorry, I was asleep.~Sofia: Dan?
+Files/elena.txt^Elena Novak. Patient, ambitious. Taught me everything. Avoids talking about how ECHO began.
+Files/marcus.txt^Marcus Reed. Polite, never raises his voice. Wants to sell the company by summer.
+Files/alex.txt^Alex Morgan. Funny, careless. Earns on the side and fears losing his job.
+Files/viktor.txt^Viktor Hale. Ex-police. Says little, writes down a lot. I do not know whom he serves.
+Files/sofia.txt^Sofia. The only one who knows me. I do not want to drag her in, so I lie to her.
+Files/nina.txt^Nina Cross. Was wrong once and has checked everything twice since.
+Archive/civic_contract.txt^Civic Score buys ECHO outputs. For NEXORA: M. Reed. For research: E. Novak, 2 Nov 2027.
+Files/unknown.txt^Someone leaves me unsigned notes. They know the camera schedule and my dog’s name.
+ECHO/specification.txt^ECHO gives people a risk score and silently changes which offers, prices and chances they get.
+15 Jan 09:00 Meeting: ECHO^Reed, Novak, Varga. Topic: public launch.
+20 Feb 19:00 Dinner with Elena^Cancelled. No reason given.
+2 Mar 21:00 V., car park P3^Private event, no description.
+3–5 Mar Alex: Oslo^Shared team calendar. Flight confirmed.
+9 Mar 10:00 Meeting with Reed^Daniel did not show up.
+11 Mar 18:00 N. C.^Handover of documents. Did not happen.
+Running processes^echo_sync (active)~send_later (scheduled messages: 1)~remote_view (suspended)
+Login history^3 Mar 22:40 dvarga, logout~4 Mar 03:09 amorgan, L2-07~9 Mar 02:15 dvarga, backup to external drive
+File integrity^report_A: OK~report_B: checksum mismatch~report_C: OK
+Lighthouse/note.txt^15 Mar 2029. Leaving the lighthouse. After vanishing I secretly spoke with: VOVMZ. Flip the alphabet (A=Z), atbash in the terminal.
+CAM 2, lab L2^4 Mar 03:02 to 03:13. A figure in a hoodie opens the door with card #114 and cries at the terminal.
+Elena (after the disappearance)^Elena: Yes, I forged it.~Elena: Not for Reed. Someone stands above him.~Elena: Vault: month (2 digits) and last 2 digits of the year testing really began.
+contract_amendment^2 Nov 2027. Modules City and Hiring are ordered and paid by L. K. Reed only supplies.
+Register: Civic Score, history^Registered 2028, signed contracts in advance. Proxy and later director: Lena Kast.
+CAM 1, lobby^1 Mar 16:20. Reed greets a woman with the badge L. Kast and holds the door himself.
+recording_transcript^Kast: “We sell the scores before anyone asks.” Reed: “And Varga?” Kast: “He will not ask twice.”
+CAM 5, rear entrance^9 Mar 02:40. A man with a backpack and a woman get into Viktor Hale’s car.`.split('\n');
+const old=D.map(d=>d[2]),cf=Object.values(CF).flatMap(Object.entries);
+X.forEach((l,i)=>{const k=l.indexOf('^');D[i][2]=l.slice(0,k);D[i][3]=l.slice(k+1).replaceAll('~','\n')});
+const R=['Card #114 is mine. Hear me out before you judge.','I signed it. I was stupid and proud.','I stand by it. Oslo is in the calendar.','Check the door at 03:01. That is not my card.','Where did you get that? Not without a lawyer.','I do not comment on visitors.','Yes, I drove them. Keep it between us.','He never sent me this. Thank you.','Compare it with version A and we have a headline.'];
+let n=0;for(const w in CF){const o={};for(const [t,v] of Object.entries(CF[w]))o[D[old.indexOf(t)][2]]=[R[n++],v[1]];CF[w]=o}
+[['I heard you have his drive. Found anything?',['Tell her everything','Thank you for trusting me. Send me all of it.'],['Nothing yet','I see. Be careful.'],['Why do you ask?','Because I fear what is on it.']],
+[()=>S.told?'I saw what you sent. Some of it I wish I had not.':'You told me nothing. You do not trust me, do you?',['Are you involved?','More than I would like.'],['I want to trust you','Then give me until morning.']],
+['So you have Dan’s drive? You will see my name there.',['Tell me about it','I did not guard my passwords. My fault.'],['You are a suspect','Great. Another log reader.']],
+['Those logs look bad, I know.',['Who got your password?','Whoever stood next to me when the server burned.'],['I will report you','Then do. I am done.']],
+['You have something that belongs to the company.',['I want an explanation','Explanations are expensive.'],['Can we make a deal?','A sensible attitude.'],['See you in court','Are you sure you will get there?']],
+['Want to know what I was to Daniel?',['Yes, I trust you','Look at the hidden files.'],['You were watching him','I was guarding him. Different thing.']],
+['You have read this before, haven’t you? Kast has a file on you too.',['What is in it?','A prediction that you give up. Disappoint her.'],['Leave me','That is exactly what it says.']],
+['Tell me the truth. Is it bad?',['I don’t know yet, but I won’t give up','Thank you. That is enough.'],['Prepare for the worst','I did not want to hear that.']],
+['Whom should I believe, you or NEXORA?',['The documents, not me','Right answer.'],['Publish it now','Unverified? No.']]].forEach(([l,...o],i)=>{DL[i][2]=l;o.forEach(([a,b],j)=>{DL[i][3][j][0]=a;DL[i][3][j][1]=b})});
+Object.assign(APPS,{k:'Case',s:'Files',c:'Chat',w:'Browser',a:'Audio & photo',t:'Terminal',n:'Board',p:'Notes',d:'Calendar',v:'Cameras',x:'Vault',r:'Recovery',l:'Timeline',q:'Statistics'});
+CH.splice(8,5,'The Empty Tower','The Vault','The Client','The Timeline','The Decision');
+[['In which year did ECHO testing really begin?','Compare public claims with internal mail.','The HR mail mentions a first anniversary.','Answer: 2027'],
+['Decrypt the word from UNKNOWN.','The terminal has a decode command.','ECHO has 4 letters, so the shift is 3.','Type: decode DUFKLY 3 → ARCHIV (archive)'],
+['Which report is forged? (A, B, C)','Check time and account of the last change.','One night-time change flipped the conclusion.','Answer: B'],
+['Who forged it? (surname)','An account is not a person.','Match the door card with the card list.','Answer: Novak'],
+['How many people did ECHO score without consent? (total)','There are three fragments.','Files, Mail and Browser.','12 400 + 8 350 + 21 250 = 42000'],
+['Where is Daniel hiding? (one word)','The signal is Morse code.','Use the table under the recording.','Answer: lighthouse (MAJAK)'],
+['Whom did Daniel secretly talk to after vanishing?','Read the new file.','Atbash: A↔Z, B↔Y.','atbash VOVMZ → Elena'],
+['Enter the four-digit vault code.','Elena explains the format.','See the HR anniversary mail.','September 2027 → 0927'],
+['Who stands above Reed? (surname)','Open the Vault.','Match the initials with register and camera.','Answer: Kast'],
+['Order from oldest (4 letters): A lighthouse signal, B forged report, C contract amendment, D Daniel leaves','Every event has a date.','Vault, Files, Cameras, photo.','C B D A']].forEach(([q,...h],i)=>{const p=PZ[i+2];PZ[i+2]=[q,p[1],...h]});
+PZ[3][1].push('archive');PZ[7][1].push('lighthouse');
+Object.entries({truth:'Nina published verified evidence and protected the victims. NEXORA is under investigation. A week later your phone rings: “Daniel here. Thank you.”',silence:'The evidence did not hold, or vanished. ECHO got a new name and runs on. Sofia is still waiting.',wrong:'The article accused an innocent person. One refuted mistake sank everything else, and the culprit erased the traces.',leak:'You published raw data. The truth came out, together with the scores of 42 000 people. Some lost jobs.',unknown:'Daniel and Viktor Hale wait at the lighthouse. Viktor sent the first message at Daniel’s request. Together you give the court the evidence and the key that shuts ECHO down.',verdict:'The court accepted the complete file. Kast and Reed are charged, Elena testifies and Daniel returns under protection.',deal:'Kast paid. You have money, Sofia has no brother, and there is a new score profile about you.',echo:'You keep the access. At first you only want to help. A month later you decide other people’s lives.',light:'You call Daniel. With Elena and Viktor you give the court the key and ECHO goes dark. Sofia opens the door to her brother, Bruno knows him first.'}).forEach(([k,t])=>END[k][1]=t);
+ORD.rec1[0]='Deleted e-mail from Elena';ORD.rec1[2]=['Daniel, if they','find this, say','I did it alone.','Kast has a file on me.','She has one on everyone.'];
+ORD.rec2[0]='Damaged server record';ORD.rec2[2]=['The ECHO key was','split in two parts.','dvarga holds the first,','the second went to','V. H.'];
+['Someone in L2 on Alex’s account','Signal from the lighthouse','Contract amendment','Leaving in Hale’s car','Kast visits Reed'].forEach((t,i)=>TL[i][1]=t);
+[['Waiting room 2028','Applicant no. 8350 waits.','Screen: rejected before the interview.','The folder says: scan 8350.'],['L2, 4 Mar','The corridor is empty.','Figure in a hoodie, card #114.','Sits down at the terminal.','Wipes their eyes.','Leaves.'],['Lobby, 1 Mar','Reed is waiting.','A woman with the badge L. Kast.','Reed holds the door for her.'],['Rear entrance, 9 Mar','A car blinks twice.','Man with a backpack and a woman.','Viktor Hale’s car drives away.']].forEach(([name,...c],i)=>{CAM[i][0]=name;c.forEach((t,j)=>CAM[i][2][j][2]=t)});
+[['Rejection letter, 3 May 2028','Mara Hale, born 2004. Your application was rejected. No appeal is possible.'],['ECHO export no. 8350','M. Hale | factor: GHEW | source: debtor register | same cipher as UNKNOWN’s first message'],['Debtor register','Marta Halova, born 1974, debt €9 800, another town.'],['Voice message (transcript)','Mara: “Dad, maybe I really am bad. The machine knows.”']].forEach((x,i)=>SIDE[i]=x);
+SQ[0]=['Why did ECHO reject her? (one word)',['debt','dlh']];SQ[1][0]='Whose debt was it really? (first name and surname)';
+const U=`Rok 2029. Výskumník Daniel Varga zmizol a ty máš kópiu jeho počítača.=The year is 2029. Researcher Daniel Varga has vanished and you have a copy of his computer.
+Ako hrať: čítaj súbory a správy, pripínaj dôkazy a odpovede zadávaj v aplikácii Prípad. Fiktívny príbeh.=How to play: read files and messages, pin evidence and answer in the Case app. A fictional story.
+Prepísať pozíciu? Ťukni znova=Overwrite slot? Tap again
+Pozícia:=Slot:
+Nová hra=New game
+Pokračovať=Continue
+Zvuk: vypnutý=Sound: off
+Zvuk: zapnutý=Sound: on
+Importovať uloženú hru=Import a saved game
+Obtiažnosť novej hry:=New game difficulty:
+Príbeh=Story
+Detektív=Detective
+Ambient zap./vyp.=Ambient on/off
+Hlasitosť=Volume
+Kontrola disku=Checking disk
+Obnova profilu=Restoring profile
+Preskočiť=Skip
+UNKNOWN: Ak toto čítaš, už som sa asi nemohol vrátiť. Never všetkému.=UNKNOWN: If you read this, I probably could not come back. Do not believe everything.
+Notifikácia od Sofie: „Dano, náš Bruno je u nás od leta 2014 a stále kradne ponožky!“=Notification from Sofia: “Dan, our Bruno has been with us since summer 2014 and still steals socks!”
+Nápoveda k heslu: pes + rok=Password hint: dog + year
+Nesprávne heslo, skús znova=Wrong password, try again
+meno psa malými písmenami + 2014=dog’s name in lower case + 2014
+Prihlásiť=Log in
+Heslo=Password
+Pomoc=Help
+Vyšetrovací protokol=Investigation protocol
+Kto sfalšoval správu?=Who forged the report?
+Kto hodnotenie objednal?=Who ordered the scoring?
+Aký bol motív objednávky?=What was the motive?
+Čo urobíš s dôkazmi?=What will you do with the evidence?
+vyber=choose
+pomsta=revenge
+zisk=profit
+chyba=error
+Odovzdať Nine=Give to Nina
+Odovzdať súdu=Give to court
+Zverejniť všetko=Publish everything
+Zmazať=Delete
+Predať Kast=Sell to Kast
+Nechať si ECHO=Keep ECHO
+Ísť za UNKNOWN=Go to UNKNOWN
+Zavolať Danielovi=Call Daniel
+Exportovať JSON=Export JSON
+Uložiť=Save
+Uložené=Saved
+Hodnotenie:=Rating:
+Odhalené tajomstvá:=Secrets revealed:
+Hrať znova=Play again
+To nesedí s dôkazmi. Skús znova.=That does not fit the evidence. Try again.
+Overiť os=Check timeline
+Overiť spis=Check file
+Overiť=Check
+Odpoveď k spisu=File answer
+Odpoveď=Answer
+Pripnúť dôkaz=Pin evidence
+Odopnúť=Unpin
+Pripnuté dôkazy=Pinned evidence
+Zatiaľ nič. Otvor správu alebo súbor a pripni ho.=Nothing yet. Open a message or file and pin it.
+Hypotézy a súvislosti=Theories and links
+Danielova poznámka: Skryté veci začínajú bodkou.=Daniel’s note: Hidden things start with a dot.
+Moje poznámky=My notes
+Zatiaľ tu nie sú žiadne nahrávky.=No recordings yet.
+Fotografia majáka=Photo of a lighthouse
+poloha skrytá=location hidden
+Prehrať signál=Play signal
+Prepis:=Transcript:
+Zatiaľ prázdne.=Empty for now.
+Napíš help.=Type help.
+Neznámy príkaz. Skús help.=Unknown command. Try help.
+<súbor>=<file>
+<posun>=<shift>
+<odpoveď>=<answer>
+Príkaz=Command
+Spustiť=Run
+Súbor je ešte zamknutý.=The file is still locked.
+Súbor sa nenašiel.=File not found.
+Súbor nie je platná uložená hra.=The file is not a valid saved game.
+Prijaté.=Accepted.
+Zamietnuté.=Rejected.
+hosť v profile=guest in profile
+Záznamy sú zamknuté.=Logs are locked.
+sprava_B.txt: kontrolný súčet NESEDÍ=report_B.txt: checksum MISMATCH
+Nesledoval som ho. Strážil som ho.=I was not watching him. I was guarding him.
+Elena ho 9. 3. odviedla do bezpečia. Falšovala, aby Kast uverila, že je po všetkom. Danielovo číslo: uložené.=Elena took him to safety on 9 Mar. She forged so that Kast would think it was over. Daniel’s number: saved.
+Nájdený skrytý spis 8350. Otvor Súbory.=Hidden file 8350 found. Open Files.
+Sken: bez nálezu.=Scan: nothing found.
+: živý chat (dôvera=: live chat (trust
+Kontakt ťa zablokoval.=This contact blocked you.
+Ty: dôkaz=You: evidence
+Ty:=You:
+To so mnou nesúvisí.=That has nothing to do with me.
+Na konfrontáciu si pripni dôkaz.=Pin evidence to confront.
+Konfrontovať=Confront
+píše…=is typing…
+Zatiaľ nie je čo obnovovať (od 4. kapitoly).=Nothing to recover yet (from chapter 4).
+Časovú os zostavíš od 11. kapitoly.=You can build the timeline from chapter 11.
+Časová os sedí:=Timeline correct:
+Správne:=Correct:
+Prehrať=Play
+Pauza=Pause
+Posun=Seek
+Skrytý spis=Hidden file
+Viktor: „Dva roky verila, že je to jej chyba. Ďakujem.“=Viktor: “For two years she believed it was her fault. Thank you.”
+ECHO si pomýlilo dve ženy.=ECHO confused two women.
+Povedať to Viktorovi=Tell Viktor
+Daniel, druhé čítanie: „Ak si tu znova, počúvaj Viktora v chate.“=Daniel, second reading: “If you are here again, listen to Viktor in chat.”
+Mara dostala nový pohovor.=Mara got a new interview.
+Začínajúci vyšetrovateľ=Rookie investigator
+Elitný digitálny detektív=Elite digital detective
+Vyšetrovateľ=Investigator
+Analytik=Analyst
+Čas:=Time:
+Dokončené kapitoly:=Chapters done:
+Vyriešené hlavné hádanky:=Main puzzles solved:
+Nesprávne obvinenia:=False accusations:
+Nápovedy:=Hints:
+Dôkazy:=Evidence:
+Zakončenia:=Endings:
+Kontrolné body=Checkpoints
+Vzniknú po vyriešení kapitoly.=Created when you solve a chapter.
+Úspechy:=Achievements:
+Úspech:=Achievement:
+Nápoveda=Hint
+Kapitola=Chapter
+Postup=Progress
+nápovedy=hints
+dôkazy=evidence
+Dôkaz=Evidence
+Prvé prihlásenie=First login
+Šifrant=Cipher clerk
+Falzifikát=Forgery
+Zrada=Betrayal
+Pán trezoru=Vault master
+Zberateľ=Collector
+Archivár=Archivist
+Rozhovorný=Talkative
+Vypočúvanie=Interrogation
+Spojenec=Ally
+Prvá obnova=First recovery
+Prípad 8350=Case 8350
+Druhé čítanie=Second reading
+Posledné svetlo=Last light
+Tri konce=Three endings`.split('\n').map(l=>l.split('=')).sort((a,b)=>b[0].length-a[0].length);
+const tr=s=>U.reduce((t,[a,b])=>t.split(a).join(b),s);
+const al=alert;window.alert=m=>al(tr(m));
+const walk=n=>{if(n.nodeType==3){const t=tr(n.data);if(t!=n.data)n.data=t;return}if(n.nodeType!=1)return;if(n.tagName=='OPTION'&&!n.hasAttribute('value'))n.setAttribute('value',n.textContent);for(const k of ['aria-label','placeholder']){const v=n.getAttribute(k);if(v&&tr(v)!=v)n.setAttribute(k,tr(v))}n.childNodes.forEach(walk)};
+const ob=new MutationObserver(()=>{ob.disconnect();walk(root);go()}),go=()=>ob.observe(root,{subtree:true,childList:true,characterData:true});go();
+}
+const _menu=menu;menu=()=>{clearInterval(tm);_menu();$('#scr').insertAdjacentHTML('afterbegin',`<button onclick="setLang()">${EN?'Slovensky':'English'}</button><span class="subtle">Release 2.2</span>`);pwaPanel()};
+let installEvent=null;
+function pwaPanel(){const screen=$('#scr');if(!screen||!screen.querySelector('h1'))return;screen.insertAdjacentHTML('beforeend',`<div id="pwa-panel"><strong>${EN?'Installation and offline mode':'Inštalácia a offline režim'}</strong><p id="offline-status" class="subtle">${EN?'Checking cache…':'Kontrolujem offline cache…'}</p><button id="install-app" hidden>${EN?'Install application':'Nainštalovať aplikáciu'}</button><p class="subtle">${EN?'On mobile, open the browser menu and choose Install / Add to Home Screen.':'Na mobile otvor ponuku prehliadača a vyber Inštalovať / Pridať na plochu.'}</p></div>`);updatePwa()}
+async function updatePwa(){const b=$('#install-app'),t=$('#offline-status');if(!t)return;if(b){b.hidden=!installEvent;b.onclick=async()=>{if(!installEvent)return;const x=installEvent;installEvent=null;try{await x.prompt();await x.userChoice}catch{}updatePwa()}}if(!('serviceWorker'in navigator)||!isSecureContext){t.textContent=EN?'Installation requires HTTPS or localhost.':'Inštalácia vyžaduje HTTPS alebo localhost.';return}try{const r=await navigator.serviceWorker.getRegistration();const ready=r?.active&&navigator.serviceWorker.controller;const cache=ready&&await caches.open('uf-2.2:'+new URL('./',location.href).pathname);const ok=cache&&await cache.match(new URL('index.html',location.href).href);t.textContent=ok?(EN?'Offline files ready.':'Offline súbory sú pripravené.'):(EN?'Cache not ready yet. Reload after initial loading.':'Cache zatiaľ nie je pripravená. Po prvom načítaní obnov stránku.')}catch{t.textContent=EN?'Offline cache unavailable.':'Offline cache nie je dostupná.'}}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;updatePwa()});addEventListener('appinstalled',()=>{installEvent=null;updatePwa()});navigator.serviceWorker?.addEventListener('controllerchange',updatePwa);
+menu();
+
+</script></body></html>
